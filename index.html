@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="人工智能应用课程笔记：第 1 课讲解如何把 DeepSeek API 接入 ChatGPT 桌面端 Codex。"
+    />
+    <title>AI 应用课程笔记</title>
+    <style>:root {
+  --ink: #16201d;
+  --muted: #63706a;
+  --paper: #f4f1e9;
+  --surface: #fffdf7;
+  --line: #d8d4c8;
+  --green: #235f4a;
+  --green-bright: #2f8063;
+  --lime: #c9ed6a;
+  --orange: #e46f3e;
+  --shadow: 0 24px 70px rgba(25, 46, 37, 0.1);
+  --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 7% 3%, rgba(201, 237, 106, 0.2), transparent 21rem),
+    linear-gradient(180deg, #f8f5ed 0%, var(--paper) 100%);
+  font-family: var(--sans);
+  line-height: 1.75;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  content: "";
+  pointer-events: none;
+}
+
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+code {
+  padding: 0.15em 0.4em;
+  border-radius: 0.35em;
+  background: #eae6dc;
+  color: #204d3d;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: white;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  display: flex;
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(58, 77, 68, 0.15);
+}
+
+.brand {
+  display: inline-flex;
+  color: var(--ink);
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: var(--lime);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  place-items: center;
+  transform: rotate(-3deg);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+  line-height: 1.25;
+}
+
+.brand strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.brand small {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.7rem;
+}
+
+.site-nav a {
+  position: relative;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--ink);
+}
+
+.site-nav a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
+  height: 2px;
+  background: var(--orange);
+  content: "";
+}
+
+.hero {
+  display: grid;
+  width: min(1180px, calc(100% - 3rem));
+  min-height: 610px;
+  margin: 0 auto;
+  padding: 6.5rem 0 5rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.7fr);
+  gap: 6rem;
+}
+
+.hero-copy,
+.lesson-heading {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.hero h1,
+.lesson-heading h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 5.2vw, 4.55rem);
+}
+
+.lesson-heading h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+
+.hero h1,
+.lesson-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.hero-lead {
+  max-width: 38rem;
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 1.03rem;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  margin-top: 2.2rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.button {
+  display: inline-flex;
+  padding: 0.82rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.35rem;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: white;
+}
+
+.button-primary:hover {
+  background: var(--green);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.progress-card {
+  position: relative;
+  padding: 1.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgba(255, 253, 247, 0.82);
+  box-shadow: var(--shadow);
+  transform: rotate(1.5deg);
+}
+
+.progress-card::before {
+  position: absolute;
+  top: -0.65rem;
+  left: 48%;
+  width: 5rem;
+  height: 1.3rem;
+  background: rgba(201, 237, 106, 0.75);
+  content: "";
+  transform: rotate(-2deg);
+}
+
+.progress-top {
+  display: flex;
+  padding-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.progress-top strong {
+  color: var(--ink);
+}
+
+.progress-ring {
+  display: grid;
+  width: 9.5rem;
+  height: 9.5rem;
+  margin: 0.5rem auto 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--surface) 58%, transparent 59%),
+    conic-gradient(var(--green) 0 91%, #e6e1d4 91% 100%);
+  place-content: center;
+  text-align: center;
+}
+
+.progress-ring span {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.progress-ring small {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.progress-card > p {
+  margin: 0.35rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.progress-card > p strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.progress-line {
+  height: 3px;
+  margin-top: 1.1rem;
+  overflow: hidden;
+  background: #e6e1d4;
+}
+
+.progress-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--green);
+}
+
+.flow-section,
+.course-section {
+  padding: 5.5rem max(1.5rem, calc((100vw - 1180px) / 2));
+}
+
+.flow-section {
+  background: var(--ink);
+  color: #f7f5ee;
+}
+
+.section-heading {
+  margin-bottom: 2.6rem;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.section-note {
+  max-width: 23rem;
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  text-align: right;
+}
+
+.flow-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+}
+
+.flow-grid li {
+  min-height: 17rem;
+  padding: 1.5rem 1.3rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.flow-grid li:last-child {
+  border-right: 0;
+}
+
+.flow-number {
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.flow-grid h3 {
+  margin: 5rem 0 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.flow-grid p {
+  margin: 0;
+  color: #aeb8b2;
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.course-section {
+  padding-bottom: 7rem;
+}
+
+.course-card {
+  display: grid;
+  padding: 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  align-items: stretch;
+  grid-template-columns: 6rem minmax(0, 1fr) 8rem;
+  gap: 2rem;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.course-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.course-index {
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.course-meta {
+  display: flex;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.course-content h3 {
+  margin: 0.6rem 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.course-content > p {
+  max-width: 50rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.tag-list {
+  display: flex;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag-list span {
+  padding: 0.24rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+
+.course-link {
+  display: flex;
+  border-left: 1px solid var(--line);
+  align-items: end;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.coming-card {
+  display: flex;
+  margin-top: 1rem;
+  padding: 1.3rem 1.6rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coming-card span {
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.coming-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer {
+  display: flex;
+  padding: 2rem max(1.5rem, calc((100vw - 1180px) / 2));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  justify-content: space-between;
+}
+
+/* Lesson page */
+
+.lesson-page {
+  background:
+    linear-gradient(90deg, rgba(35, 95, 74, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(35, 95, 74, 0.035) 1px, transparent 1px),
+    var(--paper);
+  background-size: 34px 34px;
+  overflow-x: hidden;
+}
+
+.lesson-hero {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 4.5rem 0 3.5rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 3rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.lesson-heading {
+  max-width: 800px;
+}
+
+.lesson-heading h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+}
+
+.lesson-heading > p:last-child {
+  max-width: 38rem;
+  margin-top: 1.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lesson-facts {
+  display: grid;
+  max-width: 750px;
+  margin: 2.5rem 0 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lesson-facts div {
+  padding: 0 1.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.lesson-facts div:first-child {
+  padding-left: 0;
+}
+
+.lesson-facts div:last-child {
+  border-right: 0;
+}
+
+.lesson-facts dt {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.lesson-facts dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+
+.lesson-layout {
+  display: grid;
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 7rem;
+  align-items: start;
+  grid-template-columns: 190px minmax(0, 760px);
+  gap: 5rem;
+}
+
+.lesson-toc {
+  position: sticky;
+  top: 2rem;
+  padding-top: 1rem;
+}
+
+.lesson-toc > p {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.lesson-toc ol {
+  margin: 0;
+  padding: 0;
+  counter-reset: toc;
+  list-style: none;
+}
+
+.lesson-toc li {
+  border-top: 1px solid rgba(35, 95, 74, 0.12);
+  counter-increment: toc;
+}
+
+.lesson-toc li a {
+  display: flex;
+  padding: 0.6rem 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.lesson-toc li a::before {
+  color: var(--orange);
+  content: "0" counter(toc);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+}
+
+.lesson-toc li a:hover {
+  color: var(--ink);
+}
+
+.lesson-article {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.lesson-article code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.lesson-summary {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1.3rem 1.5rem;
+  border-left: 4px solid var(--green);
+  background: rgba(220, 236, 222, 0.55);
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+}
+
+.summary-label {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lesson-summary p {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.lesson-section {
+  padding: 4rem 0 0;
+}
+
+.step-title {
+  display: flex;
+  margin-bottom: 1.3rem;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.step-title > span {
+  padding-top: 0.35rem;
+  color: var(--orange);
+  font-family: var(--mono);
+  font-size: 0.67rem;
+}
+
+.step-title .eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+.step-title h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.lesson-section > p,
+.number-list {
+  color: #46534d;
+  font-size: 0.9rem;
+}
+
+.number-list {
+  margin: 1.2rem 0;
+  padding-left: 1.5rem;
+}
+
+.number-list li {
+  margin: 0.4rem 0;
+  padding-left: 0.3rem;
+}
+
+.number-list li::marker {
+  color: var(--orange);
+  font-family: var(--mono);
+}
+
+.command-card {
+  margin: 1.4rem 0;
+  overflow: hidden;
+  border: 1px solid #213c31;
+  border-radius: 0.5rem;
+  background: #17251f;
+  box-shadow: 0 16px 35px rgba(21, 34, 29, 0.15);
+}
+
+.command-head {
+  display: flex;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a7b8b0;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copy-button {
+  padding: 0.28rem 0.52rem;
+  border: 1px solid rgba(201, 237, 106, 0.35);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--lime);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+}
+
+.copy-button:hover {
+  background: rgba(201, 237, 106, 0.08);
+}
+
+.copy-button.copied {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.command-card pre {
+  margin: 0;
+  padding: 1.4rem;
+  overflow-x: auto;
+  color: #f2f6ec;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.command-card code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid #bfc3ba;
+  border-bottom-width: 2px;
+  border-radius: 0.25rem;
+  background: #fdfbf5;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.notice {
+  margin: 1.3rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: rgba(255, 253, 247, 0.7);
+}
+
+.notice strong {
+  color: var(--green);
+  font-family: var(--serif);
+}
+
+.notice p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.notice-important {
+  border-left: 3px solid var(--orange);
+}
+
+.notice-danger {
+  border-color: rgba(196, 75, 48, 0.28);
+  background: rgba(255, 239, 232, 0.75);
+}
+
+.notice-danger strong {
+  color: #a84127;
+}
+
+.choice-grid {
+  display: grid;
+  margin-top: 1.5rem;
+  gap: 0.75rem;
+}
+
+.choice {
+  display: grid;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: rgba(255, 253, 247, 0.62);
+  align-items: start;
+  grid-template-columns: 3.1rem 1fr;
+  gap: 1rem;
+}
+
+.choice-recommended {
+  border-color: rgba(35, 95, 74, 0.45);
+  background: rgba(232, 242, 220, 0.72);
+}
+
+.choice-key {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.28rem;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--mono);
+  place-items: center;
+}
+
+.choice-label {
+  margin: 0 !important;
+  color: var(--orange) !important;
+  font-family: var(--mono);
+  font-size: 0.6rem !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.choice h3 {
+  margin: 0.15rem 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.choice div > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.faq-list {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  padding: 1rem 1.4rem 1rem 0;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  float: right;
+  color: var(--orange);
+  content: "+";
+  font-family: var(--mono);
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list details p {
+  margin: -0.2rem 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.lesson-summary-end {
+  margin-top: 4rem;
+}
+
+.sources {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sources h2 {
+  margin: 0 0 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.sources a {
+  display: block;
+  padding: 0.45rem 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.lesson-pagination {
+  display: flex;
+  margin-top: 4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.lesson-pagination a {
+  text-decoration: none;
+}
+
+.lesson-pagination span {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 4.5rem;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .progress-card {
+    width: min(360px, 100%);
+    transform: none;
+  }
+
+  .flow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow-grid li {
+    min-height: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .flow-grid h3 {
+    margin-top: 3rem;
+  }
+
+  .course-card {
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  .course-link {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .lesson-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .lesson-toc {
+    position: static;
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    width: min(100% - 2rem, 1180px);
+    padding: 1rem 0;
+  }
+
+  .brand small,
+  .site-nav a:first-child,
+  .site-nav a:last-child {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 1rem;
+  }
+
+  .hero,
+  .lesson-hero,
+  .lesson-layout {
+    width: min(100% - 2rem, 1180px);
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 3.8rem 0;
+  }
+
+  .hero h1,
+  .lesson-heading h1 {
+    font-size: 2.2rem;
+    letter-spacing: -0.055em;
+  }
+
+  .flow-section,
+  .course-section {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .flow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-grid li {
+    min-height: auto;
+    border-right: 0;
+  }
+
+  .flow-grid h3 {
+    margin-top: 1.5rem;
+  }
+
+  .section-heading-row {
+    display: block;
+  }
+
+  .section-note {
+    margin-top: 0.8rem;
+    text-align: left;
+  }
+
+  .course-card {
+    padding: 1.3rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .course-index {
+    font-size: 3rem;
+  }
+
+  .course-content h3 {
+    font-size: 1.55rem;
+  }
+
+  .coming-card,
+  .site-footer,
+  .lesson-pagination {
+    display: block;
+  }
+
+  .coming-card p,
+  .site-footer p + p,
+  .lesson-pagination span {
+    margin-top: 0.5rem;
+  }
+
+  .lesson-hero {
+    padding: 2.4rem 0 2.5rem;
+  }
+
+  .back-link {
+    margin-bottom: 2rem;
+  }
+
+  .lesson-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-facts div {
+    padding: 0.6rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lesson-facts div:last-child {
+    border-bottom: 0;
+  }
+
+  .lesson-layout {
+    padding-bottom: 4rem;
+  }
+
+  .lesson-section {
+    padding-top: 3rem;
+  }
+
+  .step-title h2 {
+    font-size: 1.55rem;
+  }
+
+  .lesson-summary {
+    display: block;
+  }
+
+  .summary-label {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .choice {
+    grid-template-columns: 2.7rem 1fr;
+    gap: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style><style>
+.single-lesson-page { margin-top: 2rem; border-top: 1px solid var(--line); }
+.single-lesson-page .lesson-hero { padding-top: 5rem; }
+.single-lesson-page .lesson-layout { padding-bottom: 2rem; }
+</style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="AI 应用课程笔记首页">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>
+          <strong>应用课程笔记</strong>
+          <small>从工具操作到真实项目</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#courses">课程目录</a>
+        <a href="#lesson-one">第 1 课</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">PERSONAL LEARNING LOG · 2026</p>
+          <h1 id="hero-title">把每堂 AI 课，<br />变成可以重做的步骤。</h1>
+          <p class="hero-lead">
+            不堆概念，不抄课件。每个步骤都写清楚要做什么、会看到什么，以及失败时从哪里检查。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#lesson-one">
+              学习第 1 课
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-secondary" href="#course-flow">先看操作路线</a>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-label="学习进度">
+          <div class="progress-top">
+            <span>当前进度</span>
+            <strong>1 / 1</strong>
+          </div>
+          <div class="progress-ring" aria-hidden="true">
+            <span>01</span>
+            <small>已完成</small>
+          </div>
+          <p><strong>DeepSeek × ChatGPT</strong></p>
+          <p>通过 PowerShell 一键脚本，把 DeepSeek API 接入 ChatGPT 桌面端 Codex。</p>
+          <div class="progress-line"><span></span></div>
+        </aside>
+      </section>
+
+      <section id="course-flow" class="flow-section" aria-labelledby="flow-title">
+        <div class="section-heading">
+          <p class="eyebrow">LESSON 01 · QUICK ROUTE</p>
+          <h2 id="flow-title">第一课，一条路线走完</h2>
+        </div>
+
+        <ol class="flow-grid">
+          <li>
+            <span class="flow-number">01</span>
+            <h3>启动 Codex</h3>
+            <p>先打开一次 ChatGPT 桌面端或 Codex CLI，让配置目录生成。</p>
+          </li>
+          <li>
+            <span class="flow-number">02</span>
+            <h3>运行官方脚本</h3>
+            <p>在 PowerShell 中粘贴 DeepSeek 官方一键配置命令。</p>
+          </li>
+          <li>
+            <span class="flow-number">03</span>
+            <h3>选择 1 / 2 / 9</h3>
+            <p>Fast 模型、Pro 模型，或者恢复 Codex 原配置。</p>
+          </li>
+          <li>
+            <span class="flow-number">04</span>
+            <h3>粘贴 sk- Key</h3>
+            <p>从 DeepSeek 开放平台创建 API Key，复制到 PowerShell。</p>
+          </li>
+          <li>
+            <span class="flow-number">05</span>
+            <h3>重启并验证</h3>
+            <p>重启 ChatGPT 桌面端，在模型选择器确认 DeepSeek。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="courses" class="course-section" aria-labelledby="courses-title">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">COURSE LIBRARY</p>
+            <h2 id="courses-title">课程目录</h2>
+          </div>
+          <p class="section-note">后续课堂笔记将继续添加到同一目录。</p>
+        </div>
+
+        <article class="course-card">
+          <div class="course-index">01</div>
+          <div class="course-content">
+            <div class="course-meta">
+              <span>第 1 课</span>
+              <span>环境配置</span>
+              <span>约 12 分钟</span>
+            </div>
+            <h3>把 DeepSeek API 接入 ChatGPT</h3>
+            <p>
+              使用 DeepSeek 官方 PowerShell 脚本，把
+              <code>deepseek-flash</code> 或 <code>deepseek-v4-pro</code>
+              配置到 ChatGPT 桌面端 Codex。包含菜单说明、API Key 获取、重启验证与恢复原配置。
+            </p>
+            <div class="tag-list" aria-label="本课关键词">
+              <span>PowerShell</span>
+              <span>Codex</span>
+              <span>DeepSeek API</span>
+              <span>sk- Key</span>
+            </div>
+          </div>
+          <a class="course-link" href="#lesson-one">
+            打开笔记 <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <div class="coming-card" aria-label="后续课程 placeholder">
+          <span>NEXT</span>
+          <p>第 2 课内容将在课堂结束后添加。</p>
+        </div>
+      </section>
+    <div id="lesson-one" class="single-lesson-page">
+      <section class="lesson-hero">
+        <a class="back-link" href="index.html">← 返回课程首页</a>
+        <div class="lesson-heading">
+          <p class="eyebrow">LESSON 01 · ENVIRONMENT SETUP</p>
+          <h1>把 DeepSeek API<br />接入 ChatGPT</h1>
+          <p>
+            从打开 PowerShell 到重启验证，按课堂顺序完整走一遍。第一次配置建议先选
+            <code>1</code>。
+          </p>
+        </div>
+        <dl class="lesson-facts">
+          <div>
+            <dt>完成日期</dt>
+            <dd>2026-12-07</dd>
+          </div>
+          <div>
+            <dt>预计用时</dt>
+            <dd>约 12 分钟</dd>
+          </div>
+          <div>
+            <dt>关键词</dt>
+            <dd>Codex / API Key</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="lesson-layout">
+        <aside class="lesson-toc" aria-label="本课目录">
+          <p>本课内容</p>
+          <ol>
+            <li><a href="#prepare">准备</a></li>
+            <li><a href="#powershell">运行命令</a></li>
+            <li><a href="#menu">选择菜单</a></li>
+            <li><a href="#api-key">复制 API Key</a></li>
+            <li><a href="#verify">重启验证</a></li>
+            <li><a href="#restore">恢复原配置</a></li>
+            <li><a href="#troubleshooting">故障排查</a></li>
+          </ol>
+        </aside>
+
+        <article class="lesson-article">
+          <section class="lesson-summary" aria-label="本课摘要">
+            <span class="summary-label">本课目标</span>
+            <p>
+              使用 DeepSeek 官方一键脚本，把 <code>deepseek-flash</code> 或
+              <code>deepseek-v4-pro</code> 配置到 ChatGPT 桌面端的 Codex 中。
+            </p>
+          </section>
+
+          <section id="prepare" class="lesson-section">
+            <div class="step-title">
+              <span>00</span>
+              <div>
+                <p class="eyebrow">BEFORE CLASS</p>
+                <h2>先做好准备</h2>
+              </div>
+            </div>
+            <p>开始前需要一台 Windows 电脑、已安装的 ChatGPT 桌面端或 Codex CLI，以及 DeepSeek 开放平台账号。</p>
+            <div class="notice notice-important">
+              <strong>第一次安装后要先打开一次客户端。</strong>
+              <p>脚本要求 <code>~/.codex</code> 配置目录已经存在；打开一次 ChatGPT 桌面端或 Codex CLI 后会自动生成。</p>
+            </div>
+          </section>
+
+          <section id="powershell" class="lesson-section">
+            <div class="step-title">
+              <span>01</span>
+              <div>
+                <p class="eyebrow">OPEN TERMINAL</p>
+                <h2>把官方命令复制到 PowerShell</h2>
+              </div>
+            </div>
+            <p>在 Windows 搜索框输入 <strong>PowerShell</strong>，打开 Windows PowerShell。不是 <code>cmd</code>，也不是拼写相近的 <code>Powershall</code>。</p>
+            <div class="command-card">
+              <div class="command-head">
+                <span>PowerShell · DeepSeek 官方一键配置</span>
+                <button class="copy-button" type="button" data-copy-target="setup-command">复制命令</button>
+              </div>
+              <pre><code id="setup-command">irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code></pre>
+            </div>
+            <p>复制后，在 PowerShell 中按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴，再按回车。</p>
+            <div class="notice">
+              <strong>只运行官方命令。</strong>
+              <p>这行命令会下载并执行 DeepSeek 官方配置脚本。不要从陌生网站复制相似命令。</p>
+            </div>
+          </section>
+
+          <section id="menu" class="lesson-section">
+            <div class="step-title">
+              <span>02</span>
+              <div>
+                <p class="eyebrow">CHOOSE MODEL</p>
+                <h2>在菜单中选择 1、2 或 9</h2>
+              </div>
+            </div>
+            <p>菜单出现后输入数字并按回车。第一次配置建议输入 <code>1</code>，先完成全流程。</p>
+            <div class="choice-grid">
+              <article class="choice choice-recommended">
+                <span class="choice-key">1</span>
+                <div>
+                  <p class="choice-label">推荐 / FAST</p>
+                  <h3>deepseek-flash</h3>
+                  <p>速度较快、成本较低，支持图片输入。适合日常学习和普通编程。</p>
+                </div>
+              </article>
+              <article class="choice">
+                <span class="choice-key">2</span>
+                <div>
+                  <p class="choice-label">PRO</p>
+                  <h3>deepseek-v4-pro</h3>
+                  <p>推理能力更强，通常更慢、费用更高。适合复杂推理和大型代码分析。</p>
+                </div>
+              </article>
+              <article class="choice">
+                <span class="choice-key">9</span>
+                <div>
+                  <p class="choice-label">RESTORE</p>
+                  <h3>恢复默认配置</h3>
+                  <p>删除 DeepSeek 相关配置，回到安装前的 Codex 状态。</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="api-key" class="lesson-section">
+            <div class="step-title">
+              <span>03</span>
+              <div>
+                <p class="eyebrow">CREATE API KEY</p>
+                <h2>创建并复制 sk- 开头的 Key</h2>
+              </div>
+            </div>
+            <p>选择 <code>1</code> 或 <code>2</code> 后，PowerShell 会等待输入 API Key。先不要关闭窗口。</p>
+            <ol class="number-list">
+              <li>打开 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek 开放平台 API Keys</a>。</li>
+              <li>登录 DeepSeek 账号，创建新的 API Key。</li>
+              <li>名称可写 <code>chatgpt-first-lesson</code>。</li>
+              <li>立即复制完整 Key，通常会以 <code>sk-</code> 开头。</li>
+              <li>回到 PowerShell，粘贴 Key 并按回车。</li>
+              <li>等待脚本显示配置成功。</li>
+            </ol>
+            <div class="notice notice-danger">
+              <strong>API Key 就是密码。</strong>
+              <p>不要上传 GitHub、发到群里或截图。如果泄露，立即在 DeepSeek 开放平台撤销并新建。</p>
+            </div>
+          </section>
+
+          <section id="verify" class="lesson-section">
+            <div class="step-title">
+              <span>04</span>
+              <div>
+                <p class="eyebrow">RESTART & TEST</p>
+                <h2>重启并确认 DeepSeek 已生效</h2>
+              </div>
+            </div>
+            <ol class="number-list">
+              <li>完全关闭 ChatGPT 桌面端。</li>
+              <li>重新打开 ChatGPT 桌面端。</li>
+              <li>打开模型选择器。</li>
+              <li>看到“自定义”或 DeepSeek 模型名，说明配置已被读取。</li>
+            </ol>
+            <p>发送一个测试问题：</p>
+            <div class="command-card">
+              <div class="command-head">
+                <span>测试问题</span>
+                <button class="copy-button" type="button" data-copy-target="test-question">复制问题</button>
+              </div>
+              <pre><code id="test-question">请用一句话解释 API，并说明当前使用的模型提供方。</code></pre>
+            </div>
+          </section>
+
+          <section id="restore" class="lesson-section">
+            <div class="step-title">
+              <span>05</span>
+              <div>
+                <p class="eyebrow">GO BACK</p>
+                <h2>用 9 号选项恢复 Codex</h2>
+              </div>
+            </div>
+            <p>重新运行同一行官方命令，在菜单中输入 <code>9</code>，再重启 ChatGPT 桌面端。</p>
+            <p>
+              切换配置后，原来的官方对话可能暂时看不到。这并不表示记录被删除；它们按认证方式分组保存，恢复原配置后会重新出现。
+            </p>
+          </section>
+
+          <section id="troubleshooting" class="lesson-section">
+            <div class="step-title">
+              <span>06</span>
+              <div>
+                <p class="eyebrow">TROUBLESHOOTING</p>
+                <h2>出现问题时先查这里</h2>
+              </div>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>菜单没有出现</summary>
+                <p>确认 ChatGPT 桌面端或 Codex CLI 至少打开过一次，并检查网络能否访问 DeepSeek 官方 CDN。</p>
+              </details>
+              <details>
+                <summary>输入 Key 后认证失败</summary>
+                <p>检查 Key 是否完整、是否以 <code>sk-</code> 开头，以及是否多复制了空格或换行。</p>
+              </details>
+              <details>
+                <summary>重启后看不到 DeepSeek</summary>
+                <p>确认 ChatGPT 已完全退出，再打开模型选择器查看“自定义”或具体模型名称。</p>
+              </details>
+              <details>
+                <summary>旧聊天记录不见了</summary>
+                <p>记录没有被删除。重新运行脚本并选择 <code>9</code> 恢复原配置，重启后即可看到原会话。</p>
+              </details>
+              <details>
+                <summary>想换模型</summary>
+                <p>再次运行官方脚本，输入 <code>1</code> 或 <code>2</code>，然后重启客户端。</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="lesson-summary lesson-summary-end">
+            <span class="summary-label">本课结论</span>
+            <p>命令粘贴到 PowerShell，菜单用 <code>1/2/9</code>，Key 从 DeepSeek 复制，配置完成后重启 ChatGPT。切换认证后旧会话会隐藏，但不会删除。</p>
+          </section>
+
+          <section class="sources">
+            <p class="eyebrow">REFERENCES</p>
+            <h2>参考资料</h2>
+            <a href="https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex" target="_blank" rel="noreferrer">
+              DeepSeek 官方文档：接入 Codex <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">
+              DeepSeek 开放平台：API Keys <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+
+          <nav class="lesson-pagination" aria-label="课程翻页">
+            <a href="index.html">← 返回课程首页</a>
+            <span>下一课 · 等待更新</span>
+          </nav>
+        </article>
+      </div>
+    </div></main>
+<footer class="site-footer">
+      <p>AI 应用课程笔记 · 持续更新</p>
+      <p>写清步骤，也写清边界。</p>
+    </footer>
+
+    <script>const copyButtons = document.querySelectorAll("[data-copy-target]");
+
+for (const button of copyButtons) {
+  button.addEventListener("click", async () => {
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (!target) {
+      return;
+    }
+
+    const originalLabel = button.textContent;
+
+    try {
+      await navigator.clipboard.writeText(target.textContent.trim());
+      button.textContent = "已复制";
+      button.classList.add("copied");
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "已选中";
+    }
+
+    window.setTimeout(() => {
+      button.textContent = originalLabel;
+      button.classList.remove("copied");
+    }, 1600);
+  });
+}
+</script>
+  </body>
+</html>
+
