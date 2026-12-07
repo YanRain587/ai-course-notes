@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="人工智能应用课程笔记：第 1 课讲解如何把 DeepSeek API 接入 ChatGPT 桌面端 Codex。"
+      content="人工智能应用课程笔记：第 1 课接入 DeepSeek API，第 2 课登录 GitHub 并创建课程笔记仓库。"
     />
     <title>AI 应用课程笔记</title>
-    <style>:root {
+    <style>
+:root {
   --ink: #16201d;
   --muted: #63706a;
   --paper: #f4f1e9;
@@ -443,6 +444,10 @@ a {
 .course-card:hover {
   box-shadow: var(--shadow);
   transform: translateY(-3px);
+}
+
+.course-card + .course-card {
+  margin-top: 1rem;
 }
 
 .course-index {
@@ -1192,7 +1197,7 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
-</style><style>
+
 .single-lesson-page { margin-top: 2rem; border-top: 1px solid var(--line); }
 .single-lesson-page .lesson-hero { padding-top: 5rem; }
 .single-lesson-page .lesson-layout { padding-bottom: 2rem; }
@@ -1202,7 +1207,7 @@ kbd {
     <a class="skip-link" href="#main">跳到正文</a>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="AI 应用课程笔记首页">
+      <a class="brand" href="index.html" aria-label="AI 应用课程笔记首页">
         <span class="brand-mark" aria-hidden="true">AI</span>
         <span>
           <strong>应用课程笔记</strong>
@@ -1212,8 +1217,9 @@ kbd {
 
       <nav class="site-nav" aria-label="主导航">
         <a href="#courses">课程目录</a>
-        <a href="#lesson-one">第 1 课</a>
-        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#lesson-01">第 1 课</a>
+        <a href="#lesson-02">第 2 课</a>
+        <a href="https://github.com/YanRain587/ai-course-notes" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </header>
 
@@ -1226,25 +1232,25 @@ kbd {
             不堆概念，不抄课件。每个步骤都写清楚要做什么、会看到什么，以及失败时从哪里检查。
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#lesson-one">
-              学习第 1 课
+            <a class="button button-primary" href="#lesson-02">
+              学习第 2 课
               <span aria-hidden="true">→</span>
             </a>
-            <a class="button button-secondary" href="#course-flow">先看操作路线</a>
+            <a class="button button-secondary" href="#courses">查看两课目录</a>
           </div>
         </div>
 
         <aside class="progress-card" aria-label="学习进度">
           <div class="progress-top">
             <span>当前进度</span>
-            <strong>1 / 1</strong>
+            <strong>2 / 2</strong>
           </div>
           <div class="progress-ring" aria-hidden="true">
-            <span>01</span>
+            <span>02</span>
             <small>已完成</small>
           </div>
-          <p><strong>DeepSeek × ChatGPT</strong></p>
-          <p>通过 PowerShell 一键脚本，把 DeepSeek API 接入 ChatGPT 桌面端 Codex。</p>
+          <p><strong>AI × GitHub</strong></p>
+          <p>先接入 DeepSeek API，再借助 AI 创建课程仓库并发布到 GitHub Pages。</p>
           <div class="progress-line"><span></span></div>
         </aside>
       </section>
@@ -1314,19 +1320,45 @@ kbd {
               <span>sk- Key</span>
             </div>
           </div>
-          <a class="course-link" href="#lesson-one">
+          <a class="course-link" href="#lesson-01">
+            打开笔记 <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="course-card">
+          <div class="course-index">02</div>
+          <div class="course-content">
+            <div class="course-meta">
+              <span>第 2 课</span>
+              <span>发布与协作</span>
+              <span>约 15 分钟</span>
+            </div>
+            <h3>登录 GitHub，借 AI 创建课程仓库</h3>
+            <p>
+              在第一课的基础上登录 GitHub，请 AI 规划课程目录和网页，创建公开的
+              <code>ai-course-notes</code> 仓库，上传内容并开启 GitHub Pages。
+            </p>
+            <div class="tag-list" aria-label="本课关键词">
+              <span>GitHub</span>
+              <span>Repository</span>
+              <span>AI 助手</span>
+              <span>GitHub Pages</span>
+            </div>
+          </div>
+          <a class="course-link" href="#lesson-02">
             打开笔记 <span aria-hidden="true">↗</span>
           </a>
         </article>
 
         <div class="coming-card" aria-label="后续课程 placeholder">
           <span>NEXT</span>
-          <p>第 2 课内容将在课堂结束后添加。</p>
+          <p>第 3 课内容将在课堂结束后添加。</p>
         </div>
       </section>
-    <div id="lesson-one" class="single-lesson-page">
+    <div id="lesson-01" class="single-lesson-page">
+
       <section class="lesson-hero">
-        <a class="back-link" href="index.html">← 返回课程首页</a>
+        <a class="back-link" href="#top">← 返回课程首页</a>
         <div class="lesson-heading">
           <p class="eyebrow">LESSON 01 · ENVIRONMENT SETUP</p>
           <h1>把 DeepSeek API<br />接入 ChatGPT</h1>
@@ -1559,18 +1591,305 @@ kbd {
           </section>
 
           <nav class="lesson-pagination" aria-label="课程翻页">
-            <a href="index.html">← 返回课程首页</a>
+            <a href="#top">← 返回课程首页</a>
+            <a href="#lesson-02">下一课：登录 GitHub →</a>
+          </nav>
+        </article>
+      </div>
+    
+</div>
+<div id="lesson-02" class="single-lesson-page">
+
+      <section class="lesson-hero">
+        <a class="back-link" href="#top">← 返回课程首页</a>
+        <div class="lesson-heading">
+          <p class="eyebrow">LESSON 02 · PUBLISH YOUR NOTES</p>
+          <h1>登录 GitHub<br />创建课程仓库</h1>
+          <p>
+            在第一课已经能使用 AI 的基础上，自己登录 GitHub，让 AI 帮助规划目录、整理内容，最后把课程发布成可在其他设备打开的网站。
+          </p>
+        </div>
+        <dl class="lesson-facts">
+          <div>
+            <dt>完成日期</dt>
+            <dd>2026-12-07</dd>
+          </div>
+          <div>
+            <dt>前置课程</dt>
+            <dd>第 1 课</dd>
+          </div>
+          <div>
+            <dt>关键词</dt>
+            <dd>GitHub / AI / Pages</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="lesson-layout">
+        <aside class="lesson-toc" aria-label="本课目录">
+          <p>本课内容</p>
+          <ol>
+            <li><a href="#lesson2-principle">AI 的边界</a></li>
+            <li><a href="#lesson2-login">登录 GitHub</a></li>
+            <li><a href="#lesson2-concepts">仓库概念</a></li>
+            <li><a href="#lesson2-prompt">让 AI 帮忙</a></li>
+            <li><a href="#lesson2-create">创建仓库</a></li>
+            <li><a href="#lesson2-pages">发布 Pages</a></li>
+            <li><a href="#lesson2-update">后续更新</a></li>
+          </ol>
+        </aside>
+
+        <article class="lesson-article">
+          <section class="lesson-summary" aria-label="本课摘要">
+            <span class="summary-label">本课目标</span>
+            <p>
+              创建自己的课程笔记仓库，并发布成其他设备可以打开的学习网站。AI 负责生成和解释，GitHub 登录、公开检查和最终提交仍由自己完成。
+            </p>
+          </section>
+
+          <section id="lesson2-principle" class="lesson-section">
+            <div class="step-title">
+              <span>00</span>
+              <div>
+                <p class="eyebrow">AI + HUMAN</p>
+                <h2>先分清 AI 能做什么</h2>
+              </div>
+            </div>
+            <p>AI 可以帮助设计目录、整理笔记、生成网页、检查链接和解释报错。它不能代替你输入 GitHub 密码，也不应该接收 Cookie、访问令牌或 DeepSeek 的 <code>sk-</code> Key。</p>
+            <div class="choice-grid">
+              <article class="choice choice-recommended">
+                <span class="choice-key">AI</span>
+                <div>
+                  <p class="choice-label">可以协助</p>
+                  <h3>规划与生成</h3>
+                  <p>生成课程结构、Markdown 内容、网页代码、操作步骤和故障排查。</p>
+                </div>
+              </article>
+              <article class="choice">
+                <span class="choice-key">你</span>
+                <div>
+                  <p class="choice-label">必须亲自完成</p>
+                  <h3>登录与确认</h3>
+                  <p>自己登录 GitHub，检查公开范围，预览内容并确认提交。</p>
+                </div>
+              </article>
+            </div>
+            <div class="notice notice-important">
+              <strong>本课原则</strong>
+              <p>AI 负责生成和解释，账号由自己登录，发布前由自己检查。</p>
+            </div>
+          </section>
+
+          <section id="lesson2-login" class="lesson-section">
+            <div class="step-title">
+              <span>01</span>
+              <div>
+                <p class="eyebrow">SIGN IN</p>
+                <h2>登录自己的 GitHub</h2>
+              </div>
+            </div>
+            <ol class="number-list">
+              <li>打开 <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>。</li>
+              <li>点击右上角 <strong>Sign in</strong>。</li>
+              <li>自己输入用户名或邮箱，再输入密码。</li>
+              <li>完成邮箱验证码或双重验证。</li>
+              <li>看到右上角头像，说明已经登录。</li>
+            </ol>
+            <div class="notice">
+              <strong>登录状态是网页自己的会话。</strong>
+              <p>账号是否已登录，可以由头像和个人主页确认；不需要把密码交给 AI 工具。</p>
+            </div>
+          </section>
+
+          <section id="lesson2-concepts" class="lesson-section">
+            <div class="step-title">
+              <span>02</span>
+              <div>
+                <p class="eyebrow">KEY TERMS</p>
+                <h2>认识三个关键词</h2>
+              </div>
+            </div>
+            <div class="choice-grid">
+              <article class="choice">
+                <span class="choice-key">R</span>
+                <div>
+                  <p class="choice-label">REPOSITORY</p>
+                  <h3>仓库</h3>
+                  <p>带历史记录的项目文件夹，保存课程笔记、网页和后续修改。</p>
+                </div>
+              </article>
+              <article class="choice">
+                <span class="choice-key">M</span>
+                <div>
+                  <p class="choice-label">MAIN</p>
+                  <h3>主分支</h3>
+                  <p>默认主线。个人课程笔记可以先直接提交到 <code>main</code>。</p>
+                </div>
+              </article>
+              <article class="choice">
+                <span class="choice-key">C</span>
+                <div>
+                  <p class="choice-label">COMMIT</p>
+                  <h3>提交</h3>
+                  <p>把本次修改保存成一个清晰的版本，例如“添加第二课笔记”。</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="lesson2-prompt" class="lesson-section">
+            <div class="step-title">
+              <span>03</span>
+              <div>
+                <p class="eyebrow">ASK AI</p>
+                <h2>让 AI 帮助规划仓库</h2>
+              </div>
+            </div>
+            <p>在 ChatGPT 桌面端或其他 AI 工具中发送下面这段提示词：</p>
+            <div class="command-card">
+              <div class="command-head">
+                <span>规划提示词</span>
+                <button class="copy-button" type="button" data-copy-target="lesson2-ai-prompt">复制提示词</button>
+              </div>
+              <pre><code id="lesson2-ai-prompt">我要创建一个公开的课程笔记 GitHub 仓库。仓库名使用 ai-course-notes，用 README.md 做目录，每堂课使用 notes/课程编号-主题.md。请再提供课程地图、后续课程模板和可发布到 GitHub Pages 的静态网站。给出 GitHub 网页版的完整操作，不要索取密码、Cookie、API Key 或访问令牌。</code></pre>
+            </div>
+            <p>拿到方案后，先检查文件名、目录、公开范围和操作步骤，再按步骤执行。</p>
+          </section>
+
+          <section id="lesson2-create" class="lesson-section">
+            <div class="step-title">
+              <span>04</span>
+              <div>
+                <p class="eyebrow">CREATE REPOSITORY</p>
+                <h2>在 GitHub 创建课程仓库</h2>
+              </div>
+            </div>
+            <ol class="number-list">
+              <li>打开 <a href="https://github.com/new" target="_blank" rel="noreferrer">github.com/new</a>。</li>
+              <li>Owner 选择自己的账号。</li>
+              <li>仓库名填写 <code>ai-course-notes</code>。</li>
+              <li>可见性选择 <strong>Public</strong>。</li>
+              <li>打开 <strong>Add a README file</strong>。</li>
+              <li>点击 <strong>Create repository</strong>。</li>
+            </ol>
+            <div class="notice">
+              <strong>正常结果</strong>
+              <p>仓库首页出现 <code>README.md</code>，默认分支显示 <code>main</code>，仓库地址为 <code>github.com/你的用户名/ai-course-notes</code>。</p>
+            </div>
+            <p>如果提示仓库名已存在，可以改用已有仓库，或把名称改成 <code>my-ai-course-notes</code>。</p>
+          </section>
+
+          <section id="lesson2-pages" class="lesson-section">
+            <div class="step-title">
+              <span>05</span>
+              <div>
+                <p class="eyebrow">PUBLISH</p>
+                <h2>上传内容并开启 GitHub Pages</h2>
+              </div>
+            </div>
+            <p>在仓库首页点击 <strong>Add file → Upload files</strong>，上传课程笔记和网站文件，然后提交到 <code>main</code>。</p>
+            <ol class="number-list">
+              <li>进入仓库 <strong>Settings → Pages</strong>。</li>
+              <li>Source 选择 <strong>Deploy from a branch</strong>。</li>
+              <li>Branch 选择 <code>main</code>。</li>
+              <li>文件夹选择 <code>/ (root)</code>。</li>
+              <li>点击 <strong>Save</strong> 并等待构建完成。</li>
+            </ol>
+            <div class="command-card">
+              <div class="command-head">
+                <span>本课程网站地址</span>
+                <button class="copy-button" type="button" data-copy-target="lesson2-site-url">复制网址</button>
+              </div>
+              <pre><code id="lesson2-site-url">https://yanrain587.github.io/ai-course-notes/</code></pre>
+            </div>
+          </section>
+
+          <section id="lesson2-update" class="lesson-section">
+            <div class="step-title">
+              <span>06</span>
+              <div>
+                <p class="eyebrow">KEEP UPDATING</p>
+                <h2>第三课及以后怎样更新</h2>
+              </div>
+            </div>
+            <ol class="number-list">
+              <li>复制课程模板，保存为下一课 Markdown。</li>
+              <li>更新 README 课程目录和课程地图。</li>
+              <li>更新网站首页和课程页面。</li>
+              <li>本地检查文字、链接、手机宽度和密钥。</li>
+              <li>上传 GitHub，提交到 <code>main</code>。</li>
+              <li>等待 Pages 自动部署，再用手机验证。</li>
+            </ol>
+            <div class="notice notice-danger">
+              <strong>公开仓库前再检查一次。</strong>
+              <p>不要上传 GitHub 密码、Cookie、访问令牌、真实 <code>sk-</code> Key，或包含个人隐私的课堂截图。</p>
+            </div>
+          </section>
+
+          <section id="lesson2-troubleshooting" class="lesson-section">
+            <div class="step-title">
+              <span>07</span>
+              <div>
+                <p class="eyebrow">TROUBLESHOOTING</p>
+                <h2>常见问题</h2>
+              </div>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>GitHub 页面打不开</summary>
+                <p>先检查网络和 DNS，换一个网络后重试。登录正常但页面超时，仍然属于网络连接问题。</p>
+              </details>
+              <details>
+                <summary>仓库名提示已存在</summary>
+                <p>同账号下已经有同名仓库。打开旧仓库继续使用，或者换一个仓库名称。</p>
+              </details>
+              <details>
+                <summary>找不到 Settings 或 Pages</summary>
+                <p>确认自己已经进入仓库页面且有管理权限，再从仓库顶部菜单进入 Settings → Pages。</p>
+              </details>
+              <details>
+                <summary>网站打开是 404</summary>
+                <p>检查 Pages 是否选择 main 和 <code>/ (root)</code>，并确认根目录中存在 <code>index.html</code>。首次发布可能需要等待。</p>
+              </details>
+              <details>
+                <summary>手机看到旧内容</summary>
+                <p>确认新内容已经提交，Pages 构建完成后再强制刷新手机浏览器。</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="lesson-summary lesson-summary-end">
+            <span class="summary-label">本课结论</span>
+            <p>GitHub 账号由自己登录，AI 帮助规划内容和生成网页。仓库提交到 <code>main</code>，Pages 从根目录发布，之后每堂课都按“写笔记、更新目录、检查、提交、验证”的流程持续更新。</p>
+          </section>
+
+          <section class="sources">
+            <p class="eyebrow">REFERENCES</p>
+            <h2>参考资料</h2>
+            <a href="https://docs.github.com/zh/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noreferrer">
+              GitHub 官方文档：创建新仓库 <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noreferrer">
+              GitHub 官方文档：配置 Pages 发布源 <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+
+          <nav class="lesson-pagination" aria-label="课程翻页">
+            <a href="#lesson-01">← 第 1 课</a>
             <span>下一课 · 等待更新</span>
           </nav>
         </article>
       </div>
-    </div></main>
+    
+</div>
+</main>
 <footer class="site-footer">
       <p>AI 应用课程笔记 · 持续更新</p>
       <p>写清步骤，也写清边界。</p>
     </footer>
 
-    <script>const copyButtons = document.querySelectorAll("[data-copy-target]");
+    <script>
+const copyButtons = document.querySelectorAll("[data-copy-target]");
 
 for (const button of copyButtons) {
   button.addEventListener("click", async () => {
@@ -1600,7 +1919,7 @@ for (const button of copyButtons) {
     }, 1600);
   });
 }
+
 </script>
   </body>
 </html>
-
